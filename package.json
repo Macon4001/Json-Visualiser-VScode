@@ -6,6 +6,7 @@
   "publisher": "michael-muniu",
   "author": "Michael Muniu",
   "license": "MIT",
+  "icon": "icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/Macon4001/Json-Visualiser-VScode.git"
