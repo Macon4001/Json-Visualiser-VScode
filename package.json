@@ -2,7 +2,7 @@
   "name": "json-visualiser-pro",
   "displayName": "JSON Visualiser Pro",
   "description": "Visualize JSON data with tree view and interactive node graph",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "michael-muniu",
   "author": "Michael Muniu",
   "license": "MIT",
