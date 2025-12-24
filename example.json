@@ -1,0 +1,68 @@
+{
+  "project": {
+    "name": "E-Commerce API",
+    "version": "2.1.4",
+    "status": "production",
+    "lastDeployed": "2024-12-20T14:30:00Z"
+  },
+  "database": {
+    "host": "db.example.com",
+    "port": 5432,
+    "name": "ecommerce_prod",
+    "maxConnections": 100,
+    "ssl": true
+  },
+  "features": {
+    "payment": {
+      "providers": ["stripe", "paypal", "apple-pay"],
+      "currencies": ["USD", "EUR", "GBP", "JPY"],
+      "refundEnabled": true,
+      "maxAmount": 10000
+    },
+    "inventory": {
+      "trackStock": true,
+      "autoReorder": false,
+      "warehouses": [
+        {
+          "id": "WH001",
+          "location": "New York",
+          "capacity": 50000
+        },
+        {
+          "id": "WH002",
+          "location": "Los Angeles",
+          "capacity": 75000
+        }
+      ]
+    }
+  },
+  "users": [
+    {
+      "id": 1001,
+      "username": "admin",
+      "email": "admin@example.com",
+      "roles": ["admin", "developer"],
+      "active": true
+    },
+    {
+      "id": 1002,
+      "username": "sarah_dev",
+      "email": "sarah@example.com",
+      "roles": ["developer"],
+      "active": true
+    }
+  ],
+  "apiKeys": {
+    "production": "pk_live_51H7xK2KjGt9n8L0K9...",
+    "sandbox": "pk_test_51H7xK2KjGt9n8L0K9...",
+    "rateLimit": 1000
+  },
+  "monitoring": {
+    "enabled": true,
+    "endpoints": [
+      "https://monitoring.example.com/api/v1/metrics",
+      "https://logs.example.com/api/ingest"
+    ],
+    "alertThreshold": 0.95
+  }
+}

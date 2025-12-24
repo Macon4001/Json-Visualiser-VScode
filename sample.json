@@ -1,0 +1,44 @@
+{
+  "name": "JSON Visualiser",
+  "version": "0.0.1",
+  "description": "A sample JSON file to test the visualiser",
+  "author": {
+    "name": "Developer",
+    "email": "dev@example.com",
+    "social": {
+      "twitter": "@developer",
+      "github": "github.com/developer"
+    }
+  },
+  "features": [
+    "Tree view",
+    "Graph view",
+    "Search functionality",
+    "Copy path",
+    "Theme support"
+  ],
+  "settings": {
+    "autoRefresh": true,
+    "defaultView": "tree",
+    "maxDepth": 10,
+    "colorScheme": "auto"
+  },
+  "metadata": {
+    "created": "2024-01-01",
+    "modified": "2024-01-15",
+    "tags": ["visualization", "json", "vscode"],
+    "stats": {
+      "totalDownloads": 1000,
+      "rating": 4.5,
+      "reviews": 42
+    }
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "reactflow": "^11.10.4"
+  },
+  "enabled": true,
+  "maxFileSize": 1048576,
+  "supportedFormats": ["json", "jsonc"],
+  "experimental": null
+}

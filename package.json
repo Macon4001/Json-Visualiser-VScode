@@ -1,0 +1,70 @@
+{
+  "name": "json-visualiser",
+  "displayName": "JSON Visualiser",
+  "description": "Visualize JSON data with tree view and interactive node graph",
+  "version": "1.0.0",
+  "publisher": "michael-muniu",
+  "author": "Michael Muniu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Macon4001/Json-Visualiser-VScode.git"
+  },
+  "keywords": [
+    "json",
+    "visualizer",
+    "viewer",
+    "graph",
+    "tree",
+    "data visualization"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Formatters"
+  ],
+  "activationEvents": [
+    "onCommand:jsonVisualiser.open"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jsonVisualiser.open",
+        "title": "Visualise JSON"
+      },
+      {
+        "command": "jsonVisualiser.refresh",
+        "title": "Refresh JSON Visualiser"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "jsonVisualiser.open",
+        "key": "ctrl+shift+j",
+        "mac": "cmd+shift+j",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "build:webview": "cd webview && npm run build"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {}
+}

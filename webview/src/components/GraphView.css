@@ -1,0 +1,199 @@
+.graph-view {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+              var(--vscode-editor-background);
+}
+
+.graph-view-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--vscode-descriptionForeground);
+  font-size: 14px;
+}
+
+.react-flow {
+  background-color: transparent;
+}
+
+/* Remove default node styling since we have custom nodes */
+.react-flow__node {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+
+.react-flow__node.selected {
+  box-shadow: none;
+}
+
+/* Enhanced edge styling */
+.react-flow__edge-path {
+  stroke-width: 3;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  transition: all 0.2s ease;
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke-width: 4;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke-width: 4;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+/* Animated pulse effect for edges on hover */
+@keyframes edgePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  animation: edgePulse 1.5s ease-in-out infinite;
+}
+
+/* Controls styling */
+.react-flow__controls {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 4px;
+  gap: 4px;
+}
+
+.react-flow__controls-button {
+  background: white;
+  border: none;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.react-flow__controls-button:hover {
+  background: #F3F4F6;
+  transform: scale(1.1);
+}
+
+.react-flow__controls-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Minimap styling */
+.react-flow__minimap {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.react-flow__minimap-mask {
+  fill: rgba(139, 92, 246, 0.1);
+  stroke: #8B5CF6;
+  stroke-width: 2;
+}
+
+.react-flow__minimap-node {
+  fill: #E5E7EB;
+  stroke: none;
+}
+
+/* Color-coded minimap nodes */
+.react-flow__minimap-node[data-type="object"] {
+  fill: #8B5CF6;
+}
+
+.react-flow__minimap-node[data-type="array"] {
+  fill: #3B82F6;
+}
+
+.react-flow__minimap-node[data-type="string"] {
+  fill: #10B981;
+}
+
+.react-flow__minimap-node[data-type="number"] {
+  fill: #F59E0B;
+}
+
+.react-flow__minimap-node[data-type="boolean"] {
+  fill: #EC4899;
+}
+
+.react-flow__minimap-node[data-type="null"] {
+  fill: #6B7280;
+}
+
+/* Background pattern */
+.react-flow__background {
+  background-color: transparent;
+}
+
+.react-flow__background .react-flow__background-pattern {
+  fill: var(--vscode-editorIndentGuide-background, rgba(0, 0, 0, 0.1));
+}
+
+/* Attribution */
+.react-flow__attribution {
+  opacity: 0.3;
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Reset View Button */
+.graph-reset-panel {
+  display: flex;
+  gap: 8px;
+}
+
+.graph-reset-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.graph-reset-btn:hover {
+  background: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.graph-reset-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.graph-reset-btn svg {
+  flex-shrink: 0;
+}
